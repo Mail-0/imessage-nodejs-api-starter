@@ -1,0 +1,31 @@
+{
+  "name": "imessage-nodejs-api-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Send iMessages and verify signed Keiki event webhooks with Node.js, Express, and TypeScript.",
+  "homepage": "https://onkeiki.com/templates/imessage-nodejs-api-starter",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch --import tsx src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "send": "node --env-file-if-exists=.env --import tsx src/send.ts"
+  },
+  "dependencies": {
+    "@onkeiki/agents": "0.4.0",
+    "@onkeiki/channels": "0.1.7",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
